@@ -23,6 +23,7 @@
     "@mastra/libsql": "^1.8.0",
     "@mastra/loggers": "^1.1.1",
     "@mastra/memory": "^1.15.0",
+    "@mastra/mongodb": "^1.7.1",
     "@mastra/observability": "^1.9.0",
     "zod": "^4.3.6"
   },
