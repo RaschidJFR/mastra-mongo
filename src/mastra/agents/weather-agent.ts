@@ -1,5 +1,7 @@
 import { Agent } from '@mastra/core/agent';
+import { ModelRouterEmbeddingModel } from '@mastra/core/llm';
 import { Memory } from '@mastra/memory';
+import { MongoDBStore, MongoDBVector } from '@mastra/mongodb';
 import { weatherTool } from '../tools/weather-tool';
 import { scorers } from '../scorers/weather-scorer';
 
@@ -45,5 +47,26 @@ export const weatherAgent = new Agent({
       },
     },
   },
-  memory: new Memory(),
+  memory: new Memory({
+    storage: new MongoDBStore({
+      id: 'weather-agent-storage',
+      uri: process.env.MONGODB_URI!,
+      dbName: 'mastra_storage',
+    }),
+    vector: new MongoDBVector({
+      id: 'weather-agent-vector',
+      uri: process.env.MONGODB_URI!,
+      dbName: 'mastra_storage',
+    }),
+    embedder: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+    options: {
+      lastMessages: 10,
+      semanticRecall: {
+        topK: 3,
+        messageRange: 2,
+        scope: 'resource',
+      },
+      generateTitle: true,
+    },
+  }),
 });
