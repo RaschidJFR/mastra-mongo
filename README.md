@@ -1,6 +1,11 @@
 # mastra-mongo
 
-Welcome to your new [Mastra](https://mastra.ai/) project! We're excited to see what you'll build.
+This project was generated with `npm create mastra`, then modified to use MongoDB as the [default storage](src/mastra/index.ts#L16) and vector store for the [weather agent](src/mastra/agents/weather-agent.ts#L56).
+
+## Prerequisites
+
+- OpenAI API key
+- A MongoDB instance with Vector Search support
 
 ## Getting Started
 
